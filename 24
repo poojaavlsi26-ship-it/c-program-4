@@ -1,0 +1,49 @@
+#include <stdio.h>
+int main() {
+    int marks[10][10], students, subjects;
+    int i, j, total, max = -1, topper = 0;
+    int subjectTotal, highestAvg = -1, bestSubject = 0;
+
+    scanf("%d %d", &students, &subjects);
+
+    for(i = 0; i < students; i++)
+        for(j = 0; j < subjects; j++)
+            scanf("%d", &marks[i][j]);
+
+    for(i = 0; i < students; i++) {
+        total = 0;
+
+        for(j = 0; j < subjects; j++)
+            total += marks[i][j];
+
+        printf("Student %d Total = %d\n", i + 1, total);
+        printf("Student %d Average = %.2f\n",
+               i + 1, (float)total / subjects);
+
+        if(total > max) {
+            max = total;
+            topper = i + 1;
+        }
+    }
+
+    for(j = 0; j < subjects; j++) {
+        subjectTotal = 0;
+
+        for(i = 0; i < students; i++)
+            subjectTotal += marks[i][j];
+
+        printf("Subject %d Total = %d\n", j + 1, subjectTotal);
+        printf("Subject %d Average = %.2f\n",
+               j + 1, (float)subjectTotal / students);
+
+        if(subjectTotal > highestAvg) {
+            highestAvg = subjectTotal;
+            bestSubject = j + 1;
+        }
+    }
+
+    printf("Topper = Student %d\n", topper);
+    printf("Highest Class Average Subject = %d", bestSubject);
+
+    return 0;
+}
